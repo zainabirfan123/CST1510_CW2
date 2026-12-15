@@ -1,0 +1,21 @@
+log_id,timestamp,source_ip,destination_ip,user_account,event_type,http_status,bytes_transferred,severity,classification,notes
+LOG-001,2026-12-15T08:01:12Z,10.0.1.24,10.0.2.10,a.mansoor,SSO_LOGIN_SUCCESS,200,1420,low,normal,Standard morning login
+LOG-002,2026-12-15T08:05:44Z,10.0.1.31,10.0.2.15,s.khan,FILE_READ,200,48200,low,normal,Read quarterly report
+LOG-003,2026-12-15T08:12:03Z,185.220.101.4,10.0.2.22,admin,SSH_LOGIN_FAILED,401,512,medium,suspicious,External IP failed SSH attempt
+LOG-004,2026-12-15T08:12:09Z,185.220.101.4,10.0.2.22,admin,SSH_LOGIN_FAILED,401,512,medium,suspicious,Repeated failed SSH attempt
+LOG-005,2026-12-15T08:12:15Z,185.220.101.4,10.0.2.22,admin,SSH_LOGIN_SUCCESS,200,2048,critical,active_incident,Brute-force succeeded from Tor exit node
+LOG-006,2026-12-15T08:14:30Z,10.0.2.22,198.51.100.77,admin,OUTBOUND_TRANSFER,200,524288000,critical,active_incident,500MB unexpected exfiltration to external host
+LOG-007,2026-12-15T08:20:11Z,10.0.1.18,10.0.2.10,l.patel,API_QUERY,200,3200,low,normal,Routine dashboard refresh
+LOG-008,2026-12-15T08:25:49Z,10.0.4.90,10.0.2.0/24,scanner_svc,PORT_SCAN,0,12800,high,suspicious,Unscheduled internal subnet scan
+LOG-009,2026-12-15T08:31:02Z,10.0.1.42,10.0.2.15,m.ali,PASSWORD_RESET,200,980,low,normal,User-initiated MFA-verified reset
+LOG-010,2026-12-15T08:36:19Z,203.0.113.88,10.0.2.30,guest,SQL_INJECTION_ATTEMPT,403,1840,high,suspicious,WAF blocked union select payload
+LOG-011,2026-12-15T08:40:55Z,10.0.3.14,10.0.2.12,svc_backup,PRIVILEGE_ESCALATION,200,4100,critical,active_incident,Unauthorized sudoers modification
+LOG-012,2026-12-15T08:45:10Z,10.0.1.24,10.0.2.10,a.mansoor,REPORT_EXPORT,200,95000,low,normal,Scheduled CSV export
+LOG-013,2026-12-15T08:52:21Z,45.155.205.9,10.0.2.18,root,RDP_PROBE,403,640,medium,suspicious,Blocked external RDP scan
+LOG-014,2026-12-15T09:00:05Z,10.0.1.55,10.0.2.10,r.chen,SSO_LOGIN_SUCCESS,200,1390,low,normal,Normal office login
+LOG-015,2026-12-15T09:04:41Z,10.0.2.18,91.214.124.19,unknown,C2_BEACON,200,256,critical,active_incident,Periodic beacon to known C2 domain
+LOG-016,2026-12-15T09:10:12Z,10.0.1.31,10.0.2.15,s.khan,SSO_LOGOUT,200,410,low,normal,Session ended cleanly
+LOG-017,2026-12-15T09:15:33Z,10.0.1.77,10.0.2.14,j.doe,USB_MOUNT_BLOCKED,403,0,medium,suspicious,DLP blocked unapproved mass storage
+LOG-018,2026-12-15T09:22:18Z,10.0.1.12,10.0.2.10,n.farooq,API_QUERY,200,2100,low,normal,Standard health check
+LOG-019,2026-12-15T09:28:47Z,10.0.5.61,10.0.2.11,d.okafor,IMPOSSIBLE_TRAVEL,200,1500,high,suspicious,Login from two countries within 10 mins
+LOG-020,2026-12-15T09:35:00Z,10.0.2.12,10.0.2.50,svc_backup,SHADOW_COPY_DELETE,200,1200,critical,active_incident,Volume shadow copies deleted (ransomware indicator)

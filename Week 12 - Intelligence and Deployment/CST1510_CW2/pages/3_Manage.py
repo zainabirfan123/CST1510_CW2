@@ -6,15 +6,17 @@ import pandas as pd
 import streamlit as st
 
 from app_model.db import connect_database
-from app_model.records import CATEGORY_OPTIONS, add_record, delete_record, get_all_records, get_columns, update_record
+from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
 from app_model.session import require_login
+from app_model.ui import apply_theme, dataset_category_selector, page_header
 
 st.set_page_config(page_title="Manage", layout="wide")
+apply_theme()
 require_login()
 
-st.title("Manage the data")
+page_header("Manage your data", "Add records, update values, or remove rows from the selected dataset.", "DATA MANAGEMENT")
 conn = connect_database()
-category = st.sidebar.radio("Dataset category", CATEGORY_OPTIONS, key="dataset_category")
+category = dataset_category_selector(conn, st.session_state["user_id"])
 
 df = get_all_records(conn, category)
 if df.empty:

@@ -8,11 +8,13 @@ import streamlit as st
 
 from app_model.ai import AI_PROVIDER, ask_ai
 from app_model.db import connect_database
-from app_model.records import CATEGORY_OPTIONS, get_all_records
+from app_model.records import get_all_records
 from app_model.session import require_login
+from app_model.ui import apply_theme, dataset_category_selector, page_header
 
 
 st.set_page_config(page_title="Ask AI", layout="wide")
+apply_theme()
 require_login()
 
 
@@ -27,8 +29,11 @@ def find_api_key():
         return None
 
 
-st.title("Ask AI about your data")
-st.caption(f"Provider: {AI_PROVIDER}")
+page_header(
+    "Ask AI about your data",
+    "Ask questions in plain language and explore insights from the selected dataset.",
+    f"AI ASSISTANT · {AI_PROVIDER}",
+)
 
 api_key = find_api_key()
 if not api_key:
@@ -41,7 +46,7 @@ if not api_key:
     st.stop()
 
 conn = connect_database()
-category = st.sidebar.radio("Dataset category", CATEGORY_OPTIONS, key="dataset_category")
+category = dataset_category_selector(conn, st.session_state["user_id"])
 df = get_all_records(conn, category)
 conn.close()
 if df.empty:

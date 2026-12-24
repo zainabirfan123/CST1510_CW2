@@ -8,7 +8,13 @@ import pandas as pd
 
 from app_model.ai import ask_ai, build_data_summary
 from app_model.db import connect_database
+from app_model.preferences import (
+    CHART_TYPES,
+    get_user_preferences,
+    save_user_preferences,
+)
 from app_model.records import (
+    RecordManager,
     add_record,
     count_records,
     delete_record,
@@ -17,7 +23,7 @@ from app_model.records import (
     update_record,
 )
 from app_model.schema import create_user_table
-from app_model.users import get_user, login_user, register_user
+from app_model.users import UserManager, get_user, login_user, register_user
 
 
 def make_db(tmp_path):
@@ -61,6 +67,34 @@ def test_password_is_not_stored_as_plain_text(tmp_path):
     assert "longenough1" not in get_user(conn, "anna")[2]
 
 
+def test_user_preferences_default_and_persist(tmp_path):
+    conn = make_db(tmp_path)
+    register_user(conn, "anna", "longenough1")
+    user_id = get_user(conn, "anna")[0]
+
+    assert get_user_preferences(conn, user_id) == {
+        "preferred_dataset": "IT",
+        "dashboard_chart_type": "Bar",
+    }
+    save_user_preferences(conn, user_id, "Cybersecurity", "Area")
+    assert get_user_preferences(conn, user_id) == {
+        "preferred_dataset": "Cybersecurity",
+        "dashboard_chart_type": "Area",
+    }
+
+
+def test_user_preferences_reject_unknown_values(tmp_path):
+    conn = make_db(tmp_path)
+    register_user(conn, "anna", "longenough1")
+    user_id = get_user(conn, "anna")[0]
+
+    try:
+        save_user_preferences(conn, user_id, "Unknown", CHART_TYPES[0])
+        assert False, "should have rejected the dataset"
+    except ValueError:
+        pass
+
+
 # ---- data ------------------------------------------------------------------
 
 def test_add_update_delete(tmp_path):
@@ -76,6 +110,18 @@ def test_add_update_delete(tmp_path):
 def test_search_finds_a_known_row(tmp_path):
     conn = make_records(tmp_path)
     assert len(search_records(conn, "name", "a")) == 1
+
+
+def test_manager_classes_support_user_and_record_operations(tmp_path):
+    conn = make_records(tmp_path)
+    users = UserManager(conn)
+    records = RecordManager(conn)
+
+    assert users.register_user("anna", "longenough1")[0] is True
+    assert users.login_user("anna", "longenough1")[0] is True
+    records.add_record({"name": "c", "score": 3.0})
+    assert records.count_records() == 3
+    assert records.get_all_records().iloc[-1]["name"] == "c"
 
 
 def test_unknown_column_is_blocked(tmp_path):

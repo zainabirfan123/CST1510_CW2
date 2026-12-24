@@ -1,5 +1,5 @@
 def create_user_table(conn):
-    """Create the users table if it is not there yet."""
+    """Create the user and preference tables if they are not there yet."""
     cur = conn.cursor()
     cur.execute("""
         CREATE TABLE IF NOT EXISTS users (
@@ -10,3 +10,7 @@ def create_user_table(conn):
         )
     """)
     conn.commit()
+
+    from app_model.preferences import create_user_preferences_table
+
+    create_user_preferences_table(conn)

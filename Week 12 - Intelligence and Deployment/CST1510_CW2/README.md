@@ -5,8 +5,8 @@ dataset. It is designed for students and anyone who wants a simple data dashboar
 with login and AI-assisted analysis.
 
 **Data:** Choose **IT**, **Cybersecurity**, or **AI & DS** from the sidebar on every
-page. The category mapping uses `DATA/it.csv`, `DATA/cybersecurity.csv`, and
-`DATA/ai_ds.csv`.
+page. **IT** uses `DATA/cybersecurity.csv`, **Cybersecurity** uses
+`DATA/ai_ds.csv`, and **AI & DS** uses `DATA/it.csv`.
 
 The dashboard lets you choose a numeric measure, aggregation, and chart style.
 Each account can save a default dataset and dashboard chart from the Preferences

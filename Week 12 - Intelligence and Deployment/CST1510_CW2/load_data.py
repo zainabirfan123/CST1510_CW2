@@ -13,9 +13,9 @@ if __name__ == "__main__":
     create_user_table(conn)
 
     category_csvs = {
-        "IT": DATA_FOLDER / "it.csv",
-        "Cybersecurity": DATA_FOLDER / "cybersecurity.csv",
-        "AI & DS": DATA_FOLDER / "ai_ds.csv",
+        "IT": DATA_FOLDER / "cybersecurity.csv",
+        "Cybersecurity": DATA_FOLDER / "ai_ds.csv",
+        "AI & DS": DATA_FOLDER / "it.csv",
     }
     if all(csv_file.exists() for csv_file in category_csvs.values()):
         load_category_csv_files(conn, category_csvs)

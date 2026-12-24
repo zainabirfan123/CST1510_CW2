@@ -8,19 +8,22 @@ import streamlit as st
 from app_model.db import connect_database
 from app_model.records import add_record, delete_record, get_all_records, get_columns, update_record
 from app_model.session import require_login
+from app_model.ui import apply_theme, dataset_category_selector, page_header
 
 st.set_page_config(page_title="Manage", layout="wide")
+apply_theme()
 require_login()
 
-st.title("Manage the data")
+page_header("Manage your data", "Add records, update values, or remove rows from the selected dataset.", "DATA MANAGEMENT")
 conn = connect_database()
+category = dataset_category_selector(conn, st.session_state["user_id"])
 
-df = get_all_records(conn)
+df = get_all_records(conn, category)
 if df.empty:
     st.info("The database is empty. Run `python load_data.py` in the terminal first.")
     st.stop()
 
-columns = get_columns(conn)
+columns = get_columns(conn, category)
 is_number = {c: pd.api.types.is_numeric_dtype(df[c]) for c in columns}
 
 add_tab, edit_tab, delete_tab = st.tabs(["Add a row", "Edit a value", "Delete a row"])
@@ -34,7 +37,7 @@ with add_tab:
             else:
                 values[column] = st.text_input(column)
         if st.form_submit_button("Add row"):
-            add_record(conn, values)
+            add_record(conn, values, category)
             st.success("Row added.")
 
 with edit_tab:

@@ -1,0 +1,21 @@
+record_id,dataset_name,customer_id,age,income_usd,signup_date,country,missing_fields,quality_status,issue_detail
+REC-001,customer_churn_v2,CUST-1001,29,54000,2025-03-12,AE,0,usable,All fields valid
+REC-002,customer_churn_v2,CUST-1002,-4,62000,2025-04-01,AE,0,data_quality_problem,Negative age value (-4)
+REC-003,customer_churn_v2,CUST-1003,41,,2025-05-19,SA,1,data_quality_problem,Missing income_usd
+REC-004,customer_churn_v2,CUST-1004,35,78500,2025-06-22,UK,0,usable,All fields valid
+REC-005,customer_churn_v2,CUST-1005,27,49000,2029-11-30,US,0,data_quality_problem,Future signup_date (2029-11-30)
+REC-006,customer_churn_v2,CUST-1006,52,112000,2024-11-08,AE,0,usable,All fields valid
+REC-007,customer_churn_v2,CUST-1006,52,112000,2024-11-08,AE,0,data_quality_problem,Duplicate customer_id (CUST-1006)
+REC-008,customer_churn_v2,CUST-1008,33,67000,2025-01-15,XX,0,data_quality_problem,Invalid country code (XX)
+REC-009,customer_churn_v2,CUST-1009,46,91000,2025-02-28,DE,0,usable,All fields valid
+REC-010,customer_churn_v2,CUST-1010,19,31000,2025-07-04,AE,0,usable,All fields valid
+REC-011,customer_churn_v2,CUST-1011,,,2025-08-11,IN,2,data_quality_problem,Missing age and income_usd
+REC-012,customer_churn_v2,CUST-1012,38,84500,2025-09-03,SG,0,usable,All fields valid
+REC-013,customer_churn_v2,CUST-1013,158,72000,2025-09-17,US,0,data_quality_problem,Outlier age (158)
+REC-014,customer_churn_v2,CUST-1014,31,59000,2025-10-21,AE,0,usable,All fields valid
+REC-015,customer_churn_v2,CUST-1015,44,103000,not_a_date,UK,0,data_quality_problem,Malformed signup_date
+REC-016,customer_churn_v2,CUST-1016,26,45000,2025-11-02,CA,0,usable,All fields valid
+REC-017,customer_churn_v2,CUST-1017,39,-1500,2025-11-18,AE,0,data_quality_problem,Negative income_usd (-1500)
+REC-018,customer_churn_v2,CUST-1018,60,128000,2025-12-01,FR,0,usable,All fields valid
+REC-019,customer_churn_v2,CUST-1019,24,42000,2026-01-10,AE,0,usable,All fields valid
+REC-020,customer_churn_v2,CUST-1020,37,76000,2026-02-14,,1,data_quality_problem,Missing country code

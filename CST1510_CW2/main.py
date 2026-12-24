@@ -7,21 +7,28 @@ Run it: streamlit run main.py
 import streamlit as st
 
 from app_model.db import connect_database
+from app_model.preferences import get_user_preferences
 from app_model.schema import create_user_table
 from app_model.session import init_session, log_in, log_out
+from app_model.ui import apply_theme, page_header
 from app_model.users import get_user, login_user, register_user
 
 st.set_page_config(page_title="CST1510 Data App", layout="wide")
+apply_theme()
 init_session()
 
 conn = connect_database()
 create_user_table(conn)
 
-st.title("CST1510 Data App")
+page_header(
+    "CST1510 Data Studio",
+    "Explore your datasets, manage records, and get AI-assisted insights.",
+    "WELCOME",
+)
 
 if st.session_state["logged_in"]:
     st.success(f"You are logged in as {st.session_state['username']}.")
-    st.write("Use the menu on the left: **Data**, **Dashboard** and **Manage**.")
+    st.write("Choose a dataset from the sidebar, then explore it with Data, Dashboard, Manage, or Ask AI.")
     if st.button("Log out"):
         log_out()
         st.rerun()
@@ -37,7 +44,10 @@ else:
             ok, message = login_user(conn, username, password)
             if ok:
                 user = get_user(conn, username.strip())
-                log_in(user[1], user[3])
+                preferences = get_user_preferences(conn, user[0])
+                log_in(user[1], user[3], user[0])
+                st.session_state["dataset_category"] = preferences["preferred_dataset"]
+                st.session_state["dashboard_chart_type"] = preferences["dashboard_chart_type"]
                 st.rerun()
             else:
                 st.error(message)

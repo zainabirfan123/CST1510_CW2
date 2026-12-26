@@ -6,7 +6,7 @@ import requests
 # ---- Settings: the only part you change for your own data ----------------
 
 URL = "https://api.github.com/orgs/python/repos"
-PARAMS = {"per_page" : 100}
+PARAMS = {"per_page" : 5}
 RECORDS_KEY = None           # the key that holds the list of records (None if the reply is already a list)
 
 

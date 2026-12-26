@@ -1,3 +1,10 @@
+"""
+ai.py - Week 12: ask an AI model questions about your own data.
+
+Groq (free tier) and OpenAI both use the `openai` library, so the code is the same.
+Only the settings below change.
+"""
+
 from openai import OpenAI, OpenAIError
 
 
